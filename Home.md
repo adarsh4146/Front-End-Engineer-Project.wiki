@@ -15,4 +15,50 @@ Based on the code below answer the following queries:
 
 ## Code
 
+```python
+import React, { useState, useEffect, memo } from "react";
+import PropTypes from "prop-types";
+
+// List Component
+const WrappedListComponent = ({ items }) => {
+  const [selectedIndex, setSelectedIndex] = useState();
+
+  useEffect(() => {
+    setSelectedIndex(false);
+  }, [items]);
+
+  const handleClick = () => {
+    setSelectedIndex(true);
+  };
+
+  return (
+    <ul style={{ textAlign: "left" }}>
+      {items?.map((item, index) => (
+        <li
+          style={{ backgroundColor: selectedIndex ? "green" : "red" }}
+          onClick={handleClick(index)}
+        >
+          {item.text}
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+WrappedListComponent.propTypes = {
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      text: PropTypes.string.isRequired,
+    })
+  ),
+};
+
+WrappedListComponent.defaultProps = {
+  items: null,
+};
+
+const List = memo(WrappedListComponent);
+
+export default List;
+```
 
