@@ -1,6 +1,12 @@
 
 # **React Component Code Review**
-**Introduction**
+
+***
+
+## **Introduction**
+
+***
+
 Based on the code below answer the following queries:
 
 1.Explain what the simple List component does.
