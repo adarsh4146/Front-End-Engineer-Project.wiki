@@ -1,11 +1,9 @@
 
 # **React Component Code Review**
 
-***
 
 ## **Introduction**
 
-***
 
 Based on the code below answer the following queries:
 
